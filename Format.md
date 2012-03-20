@@ -1,0 +1,18 @@
+The output format will begin with a version nibble so that if the data format changes we can identify old file formats. The second nibble identifies the cryptor. A given cryptor identifies a complete set of configuration options. Cryptor 0 is `AES256Cryptor`. This packs a lot of data into a little space.
+
+All data in network order (big-endian).
+
+## Format for Cryptor 0 (`AES256Cryptor`)
+
+    | version/cryptor | options | encryptionSalt | HMACSalt |  IV   | ... ciphertext ... |   HMAC   |
+    |        0        |    1    |      2-9       |  10-17   | 18-33 | <-      ...     -> | n-32 - n |
+
+Overhead = 66 bytes.
+
+* version (1 byte): Data format version. Always 0.
+* options (1 byte): Reserved. Always 0. Planned option: `compressed`.
+* encryptionSalt (8 bytes)
+* HMACSalt (8 bytes)
+* IV (16 bytes)
+* ciphertext (variable)
+* HMAC (32 bytes)
