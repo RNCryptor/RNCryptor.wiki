@@ -1,0 +1,1 @@
+See API documentation at http://rnapier.github.com/RNCryptor/doc/html/Classes/RNCryptor.html.
