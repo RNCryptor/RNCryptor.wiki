@@ -19,4 +19,4 @@ Overhead = 66 bytes.
 
 # Future thoughts
 
-This is yet-another-ad-hoc format. I am considering switching to CMS (RFC5652+RFC6476). This would add significant code, however, and add significantly to the size of the encrypted message. I currently encode all the parameters in a single bit ("0" which means "use the settings for `AES256Cryptor`). CMS would take quite a bit more than that. But it would also be much more future-proof and interoperable.
+This is yet-another-ad-hoc format. I am considering switching to CMS (RFC5652+RFC6476). This would add significant code, however, and add significantly to the size of the encrypted message. I currently encode all the parameters in a single bit ("0" which means "use the settings for `AES256Cryptor`"). CMS would take quite a bit more than that. But it would also be much more future-proof and interoperable.
