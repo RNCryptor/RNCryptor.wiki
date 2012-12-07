@@ -14,8 +14,17 @@ Overhead = 66 bytes.
 * encryptionSalt (8 bytes)
 * HMACSalt (8 bytes)
 * IV (16 bytes)
-* ciphertext (variable) -- Encrypted with CTR mode in v1.x, CBC mode in 2.0
+* ciphertext (variable) -- Encrypted with CTR mode in v1.x, CBC mode in 2.0.
 * HMAC (32 bytes)
+
+### Details
+
+EncryptionKey = PKBDF2(encryptionSalt, 10k iterations, password)
+HMACKey = PKBDF2(HMACSalt, 10k iterations, password)
+
+As of v2, ciphertext is AES-CBC encrypted using the given IV and the EncryptionKey (above).
+
+HMAC is generated using the ciphertext and the HMACKey (above).
 
 # Future thoughts
 
