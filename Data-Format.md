@@ -20,6 +20,7 @@ Overhead = 66 bytes.
 ### Details
 
 EncryptionKey = PKBDF2(encryptionSalt, 10k iterations, password)
+
 HMACKey = PKBDF2(HMACSalt, 10k iterations, password)
 
 As of v2, ciphertext is AES-CBC encrypted using the given IV and the EncryptionKey (above).
