@@ -29,9 +29,15 @@ HMAC is generated using the ciphertext and the HMACKey (above) and the SHA-256 P
 
 # Porting to other languages
 
+## PHP
+
+See http://stackoverflow.com/questions/13000843/retrieve-iv-from-rncryptor-aes-256-header-in-php/13022502#13022502
+
+## Other Languages
+
 I'm often asked about how to use this format in other languages. First, remember that if your current format has a non-random IV (or no IV), no salt, and no HMAC, then it's (a) insecure and (b) incompatible. You will need the following procedure (this is roughly the procedure you should be using for *any* secure use of AES; it is not specific to RNCryptor):
 
-## Encryption
+### Encryption
 
 1. Generate a random encryption salt
 1. Generate the encryption key using PBKDF2 (see your language docs for how to call this). Pass the password as a string, the random encryption salt, and 10,000 iterations.
@@ -43,7 +49,7 @@ I'm often asked about how to use this format in other languages. First, remember
 
 Put these elements together in the format given above.
 
-## Decryption
+### Decryption
 
 1. Pull apart the pieces as described in the data format.
 1. Generate the encryption key using PBKDF2 (see your language docs for how to call this). Pass the password as a string, the given encryption salt, and 10,000 iterations.
