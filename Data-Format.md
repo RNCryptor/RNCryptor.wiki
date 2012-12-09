@@ -31,7 +31,7 @@ HMAC is generated using the ciphertext and the HMACKey (above) and the SHA-256 P
 
 ## PHP
 
-See http://stackoverflow.com/questions/13000843/retrieve-iv-from-rncryptor-aes-256-header-in-php/13022502#13022502
+See http://stackoverflow.com/a/13785706/97337
 
 ## Other Languages
 
