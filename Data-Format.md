@@ -11,8 +11,8 @@ Overhead = 66 bytes.
 
 * version (1 byte): Data format version. Always 1. (RNCryptor 1.x used 0 here.)
 * options (1 byte): bit 0 - uses password
-* encryptionSalt (8 bytes)
-* HMACSalt (8 bytes)
+* encryptionSalt (8 bytes): iff option includes "uses password"
+* HMACSalt (8 bytes): iff options includes "uses password"
 * IV (16 bytes)
 * ciphertext (variable) -- Encrypted with CTR mode in v1.x, CBC mode in 2.0.
 * HMAC (32 bytes)
