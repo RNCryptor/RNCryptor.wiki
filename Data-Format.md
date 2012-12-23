@@ -10,7 +10,7 @@ All data in network order (big-endian).
 Overhead = 66 bytes.
 
 * version (1 byte): Data format version. Always 1. (RNCryptor 1.x used 0 here.)
-* options (1 byte): Reserved. Always 0. Planned option: `compressed`.
+* options (1 byte): bit 0 - uses password
 * encryptionSalt (8 bytes)
 * HMACSalt (8 bytes)
 * IV (16 bytes)
