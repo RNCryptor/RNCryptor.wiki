@@ -9,7 +9,7 @@ All data in network order (big-endian).
 
 Overhead = 66 bytes.
 
-* version (1 byte): Data format version. Always 1. (RNCryptor 1.x used 0 here.)
+* version (1 byte): Data format version. Currently 2.
 * options (1 byte): bit 0 - uses password
 * encryptionSalt (8 bytes): iff option includes "uses password"
 * HMACSalt (8 bytes): iff options includes "uses password"
@@ -25,7 +25,7 @@ HMACKey = PKBDF2(HMACSalt, 10k iterations, password)
 
 As of v2, ciphertext is AES-256-CBC encrypted using the given IV and the EncryptionKey (above).
 
-HMAC is generated using the ciphertext and the HMACKey (above) and the SHA-256 PRF.
+HMAC is computed over entire message prior to the HMAC (header + ciphertext). The PRF is SHA-256.
 
 # Porting to other languages
 
@@ -45,7 +45,7 @@ I'm often asked about how to use this format in other languages. First, remember
 1. Generate the HMAC key using PBKDF2 (see your language docs for how to call this). Pass the password as a string, the random HMAC salt, and 10,000 iterations.
 1. Generate a random IV
 1. Encrypt the data using the encryption key (above), the IV (above), AES-256, and the CBC mode. This is the default mode for almost all AES encryption libraries.
-1. Pass your ciphertext to an HMAC function, along with the HMAC key (above), and the PRF "SHA-256" (see your library's docs for what the names of the PRF functions are; this might also be called "SHA-2, 256-bits").
+1. Pass your header and ciphertext to an HMAC function, along with the HMAC key (above), and the PRF "SHA-256" (see your library's docs for what the names of the PRF functions are; this might also be called "SHA-2, 256-bits").
 
 Put these elements together in the format given above.
 
@@ -55,7 +55,7 @@ Put these elements together in the format given above.
 1. Generate the encryption key using PBKDF2 (see your language docs for how to call this). Pass the password as a string, the given encryption salt, and 10,000 iterations.
 1. Generate the HMAC key using PBKDF2 (see your language docs for how to call this). Pass the password as a string, the given HMAC salt, and 10,000 iterations.
 1. Decrypt the data using the encryption key (above), the given IV, AES-256, and the CBC mode. This is the default mode for almost all AES encryption libraries.
-1. Pass your ciphertext to an HMAC function, along with the HMAC key (above), and the PRF "SHA-256" (see your library's docs for what the names of the PRF functions are; this might also be called "SHA-2, 256-bits"). Verify that your result matches the result in the message you were sent.
+1. Pass your header and ciphertext to an HMAC function, along with the HMAC key (above), and the PRF "SHA-256" (see your library's docs for what the names of the PRF functions are; this might also be called "SHA-2, 256-bits"). Verify that your result matches the result in the message you were sent.
 
 # Future thoughts
 
