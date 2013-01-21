@@ -59,4 +59,4 @@ Put these elements together in the format given above.
 
 # Future thoughts
 
-This is yet-another-ad-hoc format. I am considering switching to CMS (RFC5652+RFC6476). This would add significant code, however, and add significantly to the size of the encrypted message. I currently encode all the parameters in a single bit ("0" which means "use the settings for `AES256Cryptor`"). CMS would take quite a bit more than that. But it would also be much more future-proof and interoperable.
+This is yet-another-ad-hoc format. I am considering switching to CMS (RFC5652+RFC6476). This would add significant code, however, and add significantly to the size of the encrypted message. I currently encode all the parameters in a single bit ("0" which means "use the settings for `AES256Cryptor`"). CMS would take quite a bit more than that. But it would also be much more future-proof and interoperable. I've also considered the [aescrypt](http://aescrypt.com) format, which is pretty good, but doesn't support PBKDF2. It also has some minor vulnerabilities that are difficult to resolve due to backward compatibility concerns.
