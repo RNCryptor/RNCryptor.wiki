@@ -32,7 +32,7 @@ HMAC is computed over entire message prior to the HMAC (header + ciphertext). Th
 Below are implementations of the RNCryptor format in other languages.
 
 * ANSI C (targeted at microcontrollers, 128-bit encryption): [MGCryptor](https://github.com/megabri/MGCryptor)
-* Java [JNCryptor](http://code.google.com/p/jncryptor/) 
+* Java: [JNCryptor](http://code.google.com/p/jncryptor/) 
 
 ## PHP
 
