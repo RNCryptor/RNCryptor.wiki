@@ -27,13 +27,18 @@ As of v2, ciphertext is AES-256-CBC encrypted using the given IV and the Encrypt
 
 HMAC is computed over entire message prior to the HMAC (header + ciphertext). The PRF is SHA-256.
 
-# Porting to other languages
+# Implementations of this format
+
+Below are implementations of the RNCryptor format in other languages.
+
+* ANSI C (targeted at microcontrollers, 128-bit encryption): [MGCryptor](https://github.com/megabri/MGCryptor)
+* Java [JNCryptor](http://code.google.com/p/jncryptor/) 
 
 ## PHP
 
-See http://stackoverflow.com/a/13785706/97337
+See https://github.com/rnapier/RNCryptor/tree/master/php
 
-## Other Languages
+## Basic information on implementing this format in other languages
 
 I'm often asked about how to use this format in other languages. First, remember that if your current format has a non-random IV (or no IV), no salt, and no HMAC, then it's (a) insecure and (b) incompatible. You will need the following procedure (this is roughly the procedure you should be using for *any* secure use of AES; it is not specific to RNCryptor):
 
