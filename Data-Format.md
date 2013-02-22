@@ -33,10 +33,7 @@ Below are implementations of the RNCryptor format in other languages.
 
 * ANSI C (targeted at microcontrollers, 128-bit encryption): [MGCryptor](https://github.com/megabri/MGCryptor)
 * Java: [JNCryptor](http://code.google.com/p/jncryptor/) 
-
-## PHP
-
-See https://github.com/rnapier/RNCryptor/tree/master/php
+* PHP: (incomplete) See https://github.com/rnapier/RNCryptor/tree/master/php
 
 ## Basic information on implementing this format in other languages
 
